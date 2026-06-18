@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="auth-view" id="authView" hidden>
+        <div class="brand-block">
+          <p class="eyebrow">Task management workspace</p>
+          <h1>TaskFlow</h1>
+          <p>Plan, assign priority, track progress, and keep every screen in sync.</p>
+        </div>
+
+        <form class="auth-panel" id="authForm">
+          <div class="tabs" role="tablist" aria-label="Authentication mode">
+            <button type="button" class="tab active" id="loginTab">Sign in</button>
+            <button type="button" class="tab" id="registerTab">Create account</button>
+          </div>
+
+          <label class="field register-only" hidden>
+            <span>Name</span>
+            <input name="name" autocomplete="name" placeholder="Aarav Mehta">
+          </label>
+
+          <label class="field">
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required>
+          </label>
+
+          <button class="primary-action" type="submit" id="authSubmit">Sign in</button>
+          <p class="form-message" id="authMessage" role="status"></p>
+        </form>
+      </section>
+
+      <section class="workspace" id="workspace" hidden>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">TaskFlow</p>
+            <h1 id="welcomeTitle">Today’s work</h1>
+          </div>
+          <div class="topbar-actions">
+            <span class="live-pill" id="liveStatus">Connecting</span>
+            <button class="ghost-action" id="logoutButton" type="button">Sign out</button>
+          </div>
+        </header>
+
+        <section class="stats-grid" aria-label="Task summary">
+          <article class="stat-card">
+            <span>Total</span>
+            <strong id="totalCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>In progress</span>
+            <strong id="doingCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Done</span>
+            <strong id="doneCount">0</strong>
+          </article>
+          <article class="stat-card urgent">
+            <span>High priority</span>
+            <strong id="highCount">0</strong>
+          </article>
+        </section>
+
+        <section class="task-layout">
+          <form class="task-form" id="taskForm">
+            <div class="section-heading">
+              <h2 id="formTitle">Create task</h2>
+              <button class="text-action" type="button" id="cancelEdit" hidden>Cancel edit</button>
+            </div>
+
+            <input type="hidden" name="id">
+
+            <label class="field">
+              <span>Title</span>
+              <input name="title" placeholder="Design review, API cleanup, launch checklist..." required>
+            </label>
+
+            <label class="field">
+              <span>Description</span>
+              <textarea name="description" rows="5" placeholder="Add notes, acceptance criteria, links, or reminders."></textarea>
+            </label>
+
+            <div class="form-row">
+              <label class="field">
+                <span>Status</span>
+                <select name="status">
+                  <option value="todo">To do</option>
+                  <option value="doing">Doing</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Priority</span>
+                <select name="priority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Due date</span>
+              <input name="due_date" type="date">
+            </label>
+
+            <button class="primary-action" type="submit" id="taskSubmit">Add task</button>
+            <p class="form-message" id="taskMessage" role="status"></p>
+          </form>
+
+          <section class="task-board">
+            <div class="board-toolbar">
+              <label class="search-field">
+                <span>Search</span>
+                <input id="searchInput" placeholder="Search tasks">
+              </label>
+              <div class="filter-group" aria-label="Filter tasks">
+                <button class="filter active" data-filter="all" type="button">All</button>
+                <button class="filter" data-filter="todo" type="button">To do</button>
+                <button class="filter" data-filter="doing" type="button">Doing</button>
+                <button class="filter" data-filter="done" type="button">Done</button>
+              </div>
+            </div>
+
+            <div class="task-columns" id="taskColumns" aria-live="polite"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <template id="taskCardTemplate">
+      <article class="task-card">
+        <div class="task-card-header">
+          <span class="priority-dot"></span>
+          <h3></h3>
+          <span class="status-badge"></span>
+        </div>
+        <p class="task-description"></p>
+        <div class="task-meta">
+          <span class="due-date"></span>
+          <span class="updated-at"></span>
+        </div>
+        <div class="task-actions">
+          <button class="icon-action complete-task" type="button" title="Mark complete">Done</button>
+          <button class="icon-action edit-task" type="button" title="Edit task">Edit</button>
+          <button class="icon-action delete-task danger" type="button" title="Delete task">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
